@@ -177,6 +177,8 @@ const LayoutRenderer = {
             a.rel = 'noopener noreferrer';
         } else {
             a.href = '#';
+            a.dataset.click = 'navigate';
+            a.dataset.view = linkData.route;
         }
 
         // Base styling

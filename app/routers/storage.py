@@ -10,7 +10,7 @@ from ..core.config import settings
 from ..core.security import get_current_user, role_required
 
 router = APIRouter(
-    prefix="/api/files",
+    prefix="/files",
     tags=["Gestión de Archivos"]
 )
 

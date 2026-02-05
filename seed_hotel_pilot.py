@@ -41,7 +41,20 @@ def seed_hotel():
                 db.add(room)
                 print(f"Added room: {room.name}")
             else:
-                print(f"Room {room_data['name']} already exists.")
+                # Update existing room
+                existing_room.name = room_data["name"]
+                existing_room.floor = room_data["floor"]
+                existing_room.type = room_data["type"]
+                existing_room.tagline = room_data["tagline"]
+                existing_room.description_short = room_data["description_short"]
+                existing_room.description_long = room_data["description_long"]
+                existing_room.tags = room_data["tags"]
+                existing_room.requirements = room_data["requirements"]
+                existing_room.services = room_data["services"]
+                existing_room.access_policy = room_data["access_policy"]
+                existing_room.status = room_data["status"]
+                existing_room.existing_url = room_data.get("existing_url", "/static/index.html")
+                print(f"Updated room: {room_data['name']}")
         
         # 3. Seed Test Guest
         test_email = "test@gahenax.com"

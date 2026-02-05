@@ -151,6 +151,34 @@ class CheckinRequest(BaseModel):
     email: str
     password: str
 
+class Verify2FARequest(BaseModel):
+    temp_token: str
+    code: str
+
+# ============================================
+# JULES SYSTEM / PERMITS
+# ============================================
+
+class JulesPermitScope(BaseModel):
+    actions: List[str]
+    targets: List[dict] = []
+    max_duration_sec: int = 300
+
+class JulesPermit(BaseModel):
+    permit_id: str
+    issued_by: str = "antigravity"
+    issued_at: datetime
+    expires_at: datetime
+    subject_user_id: str
+    subject_role: str
+    scope: JulesPermitScope
+    nonce: str
+    one_time: bool = True
+    signature: str
+
+class JulesPermitRequest(BaseModel):
+    scope: JulesPermitScope
+
 # ============================================
 # LEGAL / SAFETY (Analysis Response)
 # ============================================

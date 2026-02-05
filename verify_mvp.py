@@ -7,7 +7,7 @@ import requests
 import json
 from datetime import date, datetime, timedelta
 
-BASE_URL = "http://127.0.0.1:8001/api"
+BASE_URL = "http://127.0.0.1:8000/api/v1"
 
 def print_test(name, passed, details=""):
     icon = "[OK]" if passed else "[FAIL]"

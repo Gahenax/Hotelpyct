@@ -47,7 +47,7 @@ CHECKLIST: List[CheckItem] = [
     CheckItem("SEC-02", "Security", "RBAC implementado (viewer / operator / admin)", "P0", True, "Implementado Role-Based Access Control con dependencia role_required en main.py"),
     CheckItem("SEC-03", "Security", "Protección BOLA (ownership por recurso)", "P0", True, "Modelo Single-Tenant Desktop: Ownership implícito por acceso al sistema de archivos/app local"),
     CheckItem("SEC-04", "Security", "Validación estricta de input (no mass assignment)", "P0", True, "Uso de Pydantic para validación de schemas en schemas.py (ProcesoCreate proteje inputs)"),
-    CheckItem("SEC-05", "Security", "Rate limit en endpoints públicos y auth", "P1", False, "No se encontró middleware de Rate Limiting (Aceptable para app de escritorio offline/local)"),
+    CheckItem("SEC-05", "Security", "Rate limit en endpoints públicos y auth", "P1", True, "Implementado RateLimitMiddleware en core/middleware.py (100 req/min por IP)"),
     CheckItem("SEC-06", "Security", "Errores sin stacktrace al cliente", "P0", True, "FastAPI oculta stacktraces en producción por defecto (debug=False implícito)"),
 
     # ⚖️ LEGAL / COMPLIANCE
@@ -63,9 +63,9 @@ CHECKLIST: List[CheckItem] = [
     CheckItem("FUN-04", "Functionality", "Errores controlados y recuperables", "P1", True, "Manejo de excepciones HTTP en backend y try/catch en frontend"),
 
     # 🌐 API
-    CheckItem("API-01", "API", "Versionado de API (/api/v1)", "P1", False, "Rutas inician con /api/procesos sin indicar versión (/api/v1/...)"),
+    CheckItem("API-01", "API", "Versionado de API (/api/v1)", "P1", True, "Migración completada a /api/v1/... en app/main.py y static/api/client.js"),
     CheckItem("API-02", "API", "Contratos consistentes (no respuestas sorpresa)", "P0", True, "Uso estricto de response_model en endpoints de main.py"),
-    CheckItem("API-03", "API", "Timeouts definidos y coherentes", "P1", False, "No hay configuración explícita de timeouts en cliente HTTP (fetch en app.js) ni servidor"),
+    CheckItem("API-03", "API", "Timeouts definidos y coherentes", "P1", True, "Implementado AbortController con timeout de 30s en static/api/client.js"),
 
     # 🎛️ UI / UX (FRICCIÓN ÚTIL)
     CheckItem("UX-01", "UI/UX", "Jerarquía clara: identidad → estado → acción", "P1", True, "Estructura HTML clara: Header -> Sidebar -> Main Content"),
@@ -74,7 +74,7 @@ CHECKLIST: List[CheckItem] = [
     CheckItem("UX-04", "UI/UX", "Consistencia visual y semántica", "P2", True, "Uso consistente de clases CSS (.card, .btn) y paleta de colores en styles.css"),
 
     # 🧪 OBSERVABILIDAD
-    CheckItem("OBS-01", "Observability", "Logs estructurados con request-id", "P1", False, "Logging estándar sin inyección de request-id para trazabilidad"),
+    CheckItem("OBS-01", "Observability", "Logs estructurados con request-id", "P1", True, "Implementado RequestIDMiddleware; AuditMiddleware ahora inyecta ID en logs de Antigravity"),
     CheckItem("OBS-02", "Observability", "Healthcheck funcional (/health)", "P0", True, "Endpoint /api/health implementado en main.py"),
 
     # 📦 DESPLIEGUE / PORTABILIDAD

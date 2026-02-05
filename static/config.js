@@ -15,7 +15,7 @@
 // window.GAHENAX_API_URL = 'https://api.tudominio.com/api';  // URL absoluta
 
 // Configuración por defecto (desarrollo local)
-window.GAHENAX_API_URL = '/api';
+window.GAHENAX_API_URL = '/api/v1';
 
 // Si estás desplegando SOLO el frontend en Hostinger sin backend:
 // Considera comentar la línea anterior y descomentar la siguiente:

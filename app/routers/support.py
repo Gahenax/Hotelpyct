@@ -5,7 +5,7 @@ from ..crm_service import CRMService
 from ..hotel_auth import require_auth, HotelGuest
 
 router = APIRouter(
-    prefix="/api/support",
+    prefix="/support",
     tags=["Soporte & CRM"]
 )
 

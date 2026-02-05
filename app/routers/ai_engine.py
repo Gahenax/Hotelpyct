@@ -6,7 +6,7 @@ from ..core.security import get_current_user
 from ..gemini_service import GeminiService
 
 router = APIRouter(
-    prefix="/api/analysis",
+    prefix="/analysis",
     tags=["Asistente IA (Gemini)"]
 )
 

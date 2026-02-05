@@ -6,9 +6,11 @@ from typing import Dict
 from ..core.config import settings
 from ..core.security import role_required
 
+from ..hotel_auth import require_jules_permit
+
 router = APIRouter(
-    prefix="/api/jules",
-    tags=["Jules Background Worker"]
+    prefix="/sys",
+    tags=["Jules | System Operations (Subordinated to Antigravity)"]
 )
 
 TASK_QUEUE = "antigravity_out/tasks"
@@ -20,10 +22,10 @@ os.makedirs(REPORTS_DIR, exist_ok=True)
 @router.post("/dispatch")
 def dispatch_task(
     task_data: Dict,
-    user: dict = Depends(role_required(["admin"]))
+    permit: dict = Depends(require_jules_permit)
 ):
     """
-    Envía una tarea al worker Jules.
+    DISPATCHER SUBORDINADO: Solo ejecuta si Antigravity emitió un Permit válido.
     """
     task_id = f"task_{uuid.uuid4().hex[:8]}"
     task_file = os.path.join(TASK_QUEUE, f"{task_id}.json")
@@ -35,7 +37,7 @@ def dispatch_task(
         "id": task_id,
         "target_file": task_data.get("target_file", "antigravity_reports/jules/log.txt"),
         "action": task_data.get("action", "APPEND"),
-        "content": task_data.get("content", f"Task from UI by {user['name']}"),
+        "content": task_data.get("content", f"Task authorized by Antigravity Permit for user {permit['subject_user_id']}"),
         "verification_cmd": task_data.get("verification_cmd"),
         "priority": task_data.get("priority", 1)
     }

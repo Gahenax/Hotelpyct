@@ -1,0 +1,491 @@
+{
+  "generated_at_utc": "2026-02-04T23:56:38.095361Z",
+  "summary": {
+    "PASS": 8,
+    "FAIL": 0,
+    "NEEDS_REVIEW": 3,
+    "NOT_FOUND": 0
+  },
+  "checks": [
+    {
+      "id": "C0",
+      "title": "Archivos base esperados (contract/manifest/indices/qa)",
+      "status": "PASS",
+      "rationale": "Todos los archivos esperados están presentes.",
+      "evidence": []
+    },
+    {
+      "id": "C1",
+      "title": "Manifiesto: claves mínimas por suite",
+      "status": "PASS",
+      "rationale": "El manifiesto contiene las claves mínimas (slug/floor/min_plan/required_role/ui_entry/api_base).",
+      "evidence": []
+    },
+    {
+      "id": "C2",
+      "title": "UI: namespaces /r/{slug} y /sys/* referenciados",
+      "status": "PASS",
+      "rationale": "Se encontraron referencias a rutas de suites (/r/) y sistema (/sys/).",
+      "evidence": [
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 236,
+          "excerpt": " or \"settings\" in lp and \"sys\" in lp:\\n            sys_.append(p)\\n        elif \"/suites/\" in lp or \"chechylegis\" in lp and (\"suite\" in lp or \"/r/\" in lp or \"/api/suites\" in read_text(p).lower()):\\n            suites.append(p)\\n        else:\\n            core.append(p)\\n    return {\"su"
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 78,
+          "excerpt": "ibiciones clave\\nFORBIDDEN_SUITE_PATHS = [\\n    r\"/api/hotel/auth\",  # suite no toca auth core\\n    r\"/api/hotel/keys\",\\n    r\"/api/sys/\",\\n    r\"/sys/\",\\n]\\n\\nFORBIDDEN_CORE_BUSINESS_TERMS = [\\n    r\"\\bexpedient(e|es)\\b\",\\n    r\"\\bradicaci(o|ó)n\\b\",\\n    r\"\\bchechylegis\\b\",\\n    r\"\\bprecede"
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 234,
+          "excerpt": "List[Path] = []\\n    sys_: List[Path] = []\\n    core: List[Path] = []\\n    for p in iter_files():\\n        lp = p.as_posix().lower()\\n        if \"/sys/\" in lp or \"settings\" in lp and \"sys\" in lp:\\n            sys_.append(p)\\n        elif \"/suites/\" in lp or \"chechylegis\" in lp and (\"sui"
+        },
+        {
+          "path": "antigravity_reports/qa/QA_CONTRACT_COMPLIANCE_HOTEL_GAHENAX.json",
+          "line": 33,
+          "excerpt": "\" in lp and \\\"sys\\\" in lp:\\\\n            sys_.append(p)\\\\n        elif \\\"/suites/\\\" in lp or \\\"chechylegis\\\" in lp and (\\\"suite\\\" in lp or \\\"/r/\\\" in lp or \\\"/api/suites\\\" in read_text(p).lower()):\\\\n            suites.append(p)\\\\n        else:\\\\n            core.append(p)\\\\n    "
+        },
+        {
+          "path": "antigravity_reports/qa/QA_CONTRACT_COMPLIANCE_HOTEL_GAHENAX.json",
+          "line": 48,
+          "excerpt": "\" in lp:\\\\\\\\n            sys_.append(p)\\\\\\\\n        elif \\\\\\\"/suites/\\\\\\\" in lp or \\\\\\\"chechylegis\\\\\\\" in lp and (\\\\\\\"suite\\\\\\\" in lp or \\\\\\\"/r/\\\\\\\" in lp or \\\\\\\"/api/suites\\\\\\\" in read_text(p).lower()):\\\\\\\\n            suites.append(p)\\\\\\\\n        else:\\\\\\\\n            core.appe"
+        },
+        {
+          "path": "antigravity_reports/qa/QA_CONTRACT_COMPLIANCE_HOTEL_GAHENAX.json",
+          "line": 38,
+          "excerpt": "nFORBIDDEN_SUITE_PATHS = [\\\\n    r\\\"/api/hotel/auth\\\",  # suite no toca auth core\\\\n    r\\\"/api/hotel/keys\\\",\\\\n    r\\\"/api/sys/\\\",\\\\n    r\\\"/sys/\\\",\\\\n]\\\\n\\\\nFORBIDDEN_CORE_BUSINESS_TERMS = [\\\\n    r\\\"\\\\bexpedient(e|es)\\\\b\\\",\\\\n    r\\\"\\\\bradicaci(o|ó)n\\\\b\\\",\\\\n    r\\\"\\\\bchechyle"
+        },
+        {
+          "path": "antigravity_reports/qa/QA_CONTRACT_COMPLIANCE_HOTEL_GAHENAX.json",
+          "line": 43,
+          "excerpt": "= []\\\\n    sys_: List[Path] = []\\\\n    core: List[Path] = []\\\\n    for p in iter_files():\\\\n        lp = p.as_posix().lower()\\\\n        if \\\"/sys/\\\" in lp or \\\"settings\\\" in lp and \\\"sys\\\" in lp:\\\\n            sys_.append(p)\\\\n        elif \\\"/suites/\\\" in lp or \\\"chechylegis\\\" in"
+        },
+        {
+          "path": "antigravity_reports/qa/QA_CONTRACT_COMPLIANCE_HOTEL_GAHENAX.json",
+          "line": 53,
+          "excerpt": " = [\\\\\\\\n    r\\\\\\\"/api/hotel/auth\\\\\\\",  # suite no toca auth core\\\\\\\\n    r\\\\\\\"/api/hotel/keys\\\\\\\",\\\\\\\\n    r\\\\\\\"/api/sys/\\\\\\\",\\\\\\\\n    r\\\\\\\"/sys/\\\\\\\",\\\\\\\\n]\\\\\\\\n\\\\\\\\nFORBIDDEN_CORE_BUSINESS_TERMS = [\\\\\\\\n    r\\\\\\\"\\\\\\\\bexpedient(e|es)\\\\\\\\b\\\\\\\",\\\\\\\\n    r\\\\\\\"\\\\\\\\bradicaci(o|ó)n\\\\\\"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "title": "Backend: namespaces API por dominio",
+      "status": "PASS",
+      "rationale": "Se encontraron referencias a /api/hotel, /api/suites y/o /api/sys.",
+      "evidence": [
+        {
+          "path": "antigravity_prompt_chechylegis_pilot.py",
+          "line": 114,
+          "excerpt": "path\": \"/frontdesk\", \"name\": \"Admin FrontDesk\", \"role\": \"admin\"},\\n        ],\\n        \"api_routes\": [\\n            {\"method\": \"GET\", \"path\": \"/api/hotel/rooms\", \"desc\": \"List rooms (only ChechyLegis)\"},\\n            {\"method\": \"GET\", \"path\": \"/api/hotel/rooms/chechylegis\", \"desc\": \""
+        },
+        {
+          "path": "antigravity_prompt_chechylegis_pilot.py",
+          "line": 115,
+          "excerpt": "\\n            {\"method\": \"GET\", \"path\": \"/api/hotel/rooms\", \"desc\": \"List rooms (only ChechyLegis)\"},\\n            {\"method\": \"GET\", \"path\": \"/api/hotel/rooms/chechylegis\", \"desc\": \"Room details\"},\\n            {\"method\": \"POST\", \"path\": \"/api/reception/checkin\", \"desc\": \"Login\"},\\n "
+        },
+        {
+          "path": "antigravity_prompt_chechylegis_pilot.py",
+          "line": 119,
+          "excerpt": "nfo\"},\\n            {\"method\": \"GET\", \"path\": \"/api/reception/keys/mine\", \"desc\": \"My active keys\"},\\n            {\"method\": \"POST\", \"path\": \"/api/hotel/rooms/chechylegis/enter\", \"desc\": \"Attempt room access\"},\\n            {\"method\": \"POST\", \"path\": \"/api/frontdesk/keys/issue\", \"de"
+        },
+        {
+          "path": "antigravity_prompt_hotel.py",
+          "line": 178,
+          "excerpt": "},\\n            {\"path\": \"/frontdesk\", \"name\": \"Admin FrontDesk\"},\\n        ],\\n        \"api_routes\": [\\n            {\"method\": \"GET\", \"path\": \"/api/hotel/rooms\"},\\n            {\"method\": \"GET\", \"path\": \"/api/hotel/rooms/{slug}\"},\\n            {\"method\": \"POST\", \"path\": \"/api/reception"
+        },
+        {
+          "path": "antigravity_prompt_hotel.py",
+          "line": 179,
+          "excerpt": "esk\"},\\n        ],\\n        \"api_routes\": [\\n            {\"method\": \"GET\", \"path\": \"/api/hotel/rooms\"},\\n            {\"method\": \"GET\", \"path\": \"/api/hotel/rooms/{slug}\"},\\n            {\"method\": \"POST\", \"path\": \"/api/reception/checkin\"},\\n            {\"method\": \"GET\", \"path\": \"/api/rec"
+        },
+        {
+          "path": "antigravity_prompt_hotel.py",
+          "line": 183,
+          "excerpt": "\", \"path\": \"/api/reception/me\"},\\n            {\"method\": \"GET\", \"path\": \"/api/reception/keys/mine\"},\\n            {\"method\": \"POST\", \"path\": \"/api/hotel/rooms/{id}/enter\"},\\n            {\"method\": \"POST\", \"path\": \"/api/hotel/rooms/{id}/pickup\"},\\n            {\"method\": \"POST\", \"path\""
+        },
+        {
+          "path": "CONTRACT.md",
+          "line": 7,
+          "excerpt": "\\n| Method | Path | Description | Access |\\n|--------|------|-------------|--------|\\n| GET | /health | System health check | Public |\\n| GET | /api/hotel/rooms | List all active rooms | Public |\\n| GET | /api/hotel/rooms/{slug} | Room details & door state | Auth |\\n| POST | /api/recep"
+        },
+        {
+          "path": "CONTRACT.md",
+          "line": 8,
+          "excerpt": "------------|--------|\\n| GET | /health | System health check | Public |\\n| GET | /api/hotel/rooms | List all active rooms | Public |\\n| GET | /api/hotel/rooms/{slug} | Room details & door state | Auth |\\n| POST | /api/reception/checkin | User login & session creation | Public |\\n| GE"
+        },
+        {
+          "path": "CONTRACT.md",
+          "line": 12,
+          "excerpt": "ic |\\n| GET | /api/reception/me | Current user profile | Auth |\\n| GET | /api/reception/keys/mine | User's active room keys | Auth |\\n| POST | /api/hotel/rooms/{slug}/enter | Request entry to a room | Auth + Key |\\n| POST | /api/frontdesk/keys/issue | Issue a new room key | Admin |\\n\\n"
+        },
+        {
+          "path": "gahenax_hub.html",
+          "line": 578,
+          "excerpt": "derUserSession(user, keys);\\n\\n                    // Specific room status for UI\\n                    const roomRes = await fetch(`${API_BASE}/api/hotel/rooms/chechylegis`);\\n                    if (roomRes.ok) {\\n                        const roomData = await roomRes.json();\\n       "
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "title": "Boundaries: Suites NO consumen auth/keys/sys",
+      "status": "NEEDS_REVIEW",
+      "rationale": "No se detectaron archivos claramente identificados como suite para validar. Ajustar heurística (nombres/rutas).",
+      "evidence": []
+    },
+    {
+      "id": "C5",
+      "title": "Boundaries: Core NO implementa negocio legal",
+      "status": "NEEDS_REVIEW",
+      "rationale": "Se hallaron términos de negocio legal en archivos generales. Confirmar que estén solo en docs/manifiesto o dentro de suite, no en handlers core.",
+      "evidence": [
+        {
+          "path": "antigravity_audit.py",
+          "line": 3,
+          "excerpt": "#!/usr/bin/env python3\\n\"\"\"\\nCHECHYLEGIS — QUALITY CERTIFICATION CHECKLIST\\nAntigravity Certification Engine\\n\\nRULES\\n- Deterministic checks\\n- Binary pass/fail per control\\n"
+        },
+        {
+          "path": "antigravity_audit.py",
+          "line": 110,
+          "excerpt": "y[\"P1_failed\"] > 0:\\n        status = \"CONDITIONAL\"\\n    else:\\n        status = \"CERTIFIED\"\\n\\n    return CertificationReport(\\n        product=\"ChechyLegis\",\\n        timestamp_utc=datetime.utcnow().isoformat(),\\n        checks=checks,\\n        status=status,\\n        score=score,\\n      "
+        },
+        {
+          "path": "antigravity_prompt_chechylegis_pilot.py",
+          "line": 3,
+          "excerpt": "#!/usr/bin/env python3\\n\"\"\"\\nANTIGRAVITY PROMPT MASTER — PILOT ROOM (ChechyLegis Only)\\n\\nGenerates a focused prompt for integrating ONLY ChechyLegis as the first hotel room,\\nvalidating the entire Hotel architec"
+        },
+        {
+          "path": "antigravity_prompt_chechylegis_pilot.py",
+          "line": 5,
+          "excerpt": "#!/usr/bin/env python3\\n\"\"\"\\nANTIGRAVITY PROMPT MASTER — PILOT ROOM (ChechyLegis Only)\\n\\nGenerates a focused prompt for integrating ONLY ChechyLegis as the first hotel room,\\nvalidating the entire Hotel architecture before scaling to other rooms.\\n\\nUsage:\\n  python antigravity_pr"
+        },
+        {
+          "path": "build_config.py",
+          "line": 2,
+          "excerpt": "\"\"\"\\nConfiguración para construcción del instalador de ChechyLegis\\nEste archivo contiene la configuración para PyInstaller\\n\"\"\"\\n\\nimport sys\\nimport os\\n\\n# Información de la aplicación\\nAPP_NAME = \"Ch"
+        },
+        {
+          "path": "build_config.py",
+          "line": 10,
+          "excerpt": "e ChechyLegis\\nEste archivo contiene la configuración para PyInstaller\\n\"\"\"\\n\\nimport sys\\nimport os\\n\\n# Información de la aplicación\\nAPP_NAME = \"ChechyLegis\"\\nAPP_VERSION = \"1.0.0\"\\nAPP_DESCRIPTION = \"Archivo Virtual de Procesos Judiciales con IA\"\\nAPP_AUTHOR = \"ChechyLegis Team\"\\nAPP_ICO"
+        },
+        {
+          "path": "CHANGELOG.md",
+          "line": 1,
+          "excerpt": "# CHANGELOG: ChechyLegis\\n\\n## v1.1.0 (GAHENAX-GOLD) - 2026-02-04\\n- **Certification:** Achieved GAHENAX-GOLD Internal Technical Certification.\\n- **Hotel In"
+        },
+        {
+          "path": "CONTRACT.md",
+          "line": 1,
+          "excerpt": "# CONTRACT: ChechyLegis (GAHENAX-GOLD-1.1)\\n\\n## Public API Routes\\n| Method | Path | Description | Access |\\n|--------|------|-------------|--------|\\n| GET"
+        },
+        {
+          "path": "DISCLAIMER_LEGAL.md",
+          "line": 1,
+          "excerpt": "# DISCLAIMER LEGAL: ChechyLegis\\n\\n**AVISO IMPORTANTE: ESTE SOFTWARE NO CONSTITUYE ASESORÍA LEGAL.**\\n\\n1. **Propósito Intelectual:** ChechyLegis es una herramienta"
+        },
+        {
+          "path": "DISCLAIMER_LEGAL.md",
+          "line": 5,
+          "excerpt": "# DISCLAIMER LEGAL: ChechyLegis\\n\\n**AVISO IMPORTANTE: ESTE SOFTWARE NO CONSTITUYE ASESORÍA LEGAL.**\\n\\n1. **Propósito Intelectual:** ChechyLegis es una herramienta tecnológica de apoyo al análisis jurídico. Los resultados generados son simulaciones basadas en lógica comput"
+        }
+      ]
+    },
+    {
+      "id": "C6",
+      "title": "Jules: gating ADMIN + 2FA para /sys y /api/sys",
+      "status": "PASS",
+      "rationale": "Se detectaron referencias a sys y señales de gating (ADMIN/2FA). Confirmar enforcement en middleware/decorators.",
+      "evidence": [
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 70,
+          "excerpt": "es\\n    r\"^/sys/.*\",       # jules\\n]\\n\\n# API namespaces\\nREQUIRED_API_PREFIXES = [\\n    r\"^/api/hotel/.*\",\\n    r\"^/api/suites/[^/]+/.*\",\\n    r\"^/api/sys/.*\",\\n]\\n\\n# Prohibiciones clave\\nFORBIDDEN_SUITE_PATHS = [\\n    r\"/api/hotel/auth\",  # suite no toca auth core\\n    r\"/api/hotel/keys\",\\n"
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 77,
+          "excerpt": "ys/.*\",\\n]\\n\\n# Prohibiciones clave\\nFORBIDDEN_SUITE_PATHS = [\\n    r\"/api/hotel/auth\",  # suite no toca auth core\\n    r\"/api/hotel/keys\",\\n    r\"/api/sys/\",\\n    r\"/sys/\",\\n]\\n\\nFORBIDDEN_CORE_BUSINESS_TERMS = [\\n    r\"\\bexpedient(e|es)\\b\",\\n    r\"\\bradicaci(o|ó)n\\b\",\\n    r\"\\bchechylegis\\b\""
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 63,
+          "excerpt": "es requeridos\\nREQUIRED_UI_PREFIXES = [\\n    r\"^/$\",\\n    r\"^/login$\",\\n    r\"^/keys$\",\\n    r\"^/rooms$\",\\n    r\"^/r/[^/]+/.*\",   # suites\\n    r\"^/sys/.*\",       # jules\\n]\\n\\n# API namespaces\\nREQUIRED_API_PREFIXES = [\\n    r\"^/api/hotel/.*\",\\n    r\"^/api/suites/[^/]+/.*\",\\n    r\"^/api/sys/."
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 70,
+          "excerpt": "   r\"^/sys/.*\",       # jules\\n]\\n\\n# API namespaces\\nREQUIRED_API_PREFIXES = [\\n    r\"^/api/hotel/.*\",\\n    r\"^/api/suites/[^/]+/.*\",\\n    r\"^/api/sys/.*\",\\n]\\n\\n# Prohibiciones clave\\nFORBIDDEN_SUITE_PATHS = [\\n    r\"/api/hotel/auth\",  # suite no toca auth core\\n    r\"/api/hotel/keys\",\\n    "
+        },
+        {
+          "path": "antigravity_reports/qa/QA_CONTRACT_COMPLIANCE_HOTEL_GAHENAX.json",
+          "line": 38,
+          "excerpt": "\": \"ibiciones clave\\\\nFORBIDDEN_SUITE_PATHS = [\\\\n    r\\\"/api/hotel/auth\\\",  # suite no toca auth core\\\\n    r\\\"/api/hotel/keys\\\",\\\\n    r\\\"/api/sys/\\\",\\\\n    r\\\"/sys/\\\",\\\\n]\\\\n\\\\nFORBIDDEN_CORE_BUSINESS_TERMS = [\\\\n    r\\\"\\\\bexpedient(e|es)\\\\b\\\",\\\\n    r\\\"\\\\bradicaci(o|ó)n\\\\b\\\","
+        },
+        {
+          "path": "antigravity_reports/qa/QA_CONTRACT_COMPLIANCE_HOTEL_GAHENAX.json",
+          "line": 53,
+          "excerpt": "t\": \"nFORBIDDEN_SUITE_PATHS = [\\\\\\\\n    r\\\\\\\"/api/hotel/auth\\\\\\\",  # suite no toca auth core\\\\\\\\n    r\\\\\\\"/api/hotel/keys\\\\\\\",\\\\\\\\n    r\\\\\\\"/api/sys/\\\\\\\",\\\\\\\\n    r\\\\\\\"/sys/\\\\\\\",\\\\\\\\n]\\\\\\\\n\\\\\\\\nFORBIDDEN_CORE_BUSINESS_TERMS = [\\\\\\\\n    r\\\\\\\"\\\\\\\\bexpedient(e|es)\\\\\\\\b\\\\\\\",\\\\\\\\n    "
+        },
+        {
+          "path": "antigravity_reports/qa/QA_CONTRACT_COMPLIANCE_HOTEL_GAHENAX.json",
+          "line": 26,
+          "excerpt": "min_plan/required_role/ui_entry/api_base).\",\\n      \"evidence\": []\\n    },\\n    {\\n      \"id\": \"C2\",\\n      \"title\": \"UI: namespaces /r/{slug} y /sys/* referenciados\",\\n      \"status\": \"PASS\",\\n      \"rationale\": \"Se encontraron referencias a rutas de suites (/r/) y sistema (/sys/).\",\\n "
+        },
+        {
+          "path": "antigravity_reports/qa/QA_CONTRACT_COMPLIANCE_HOTEL_GAHENAX.json",
+          "line": 28,
+          "excerpt": "r/{slug} y /sys/* referenciados\",\\n      \"status\": \"PASS\",\\n      \"rationale\": \"Se encontraron referencias a rutas de suites (/r/) y sistema (/sys/).\",\\n      \"evidence\": [\\n        {\\n          \"path\": \"qa_contract_compliance.py\",\\n          \"line\": 236,\\n          \"excerpt\": \" or \\\"se"
+        },
+        {
+          "path": "gahenax_hub.html",
+          "line": 644,
+          "excerpt": "document.querySelector('.btn-submit') || document.querySelector('.auth-btn');\\n\\n            if (pending2FAToken) {\\n                // Handle 2FA Verification\\n                const code = document.getElementById('password').value; // Using existing field for code\\n\\n                c"
+        },
+        {
+          "path": "gahenax_hub.html",
+          "line": 647,
+          "excerpt": "tElementById('password').value; // Using existing field for code\\n\\n                const res = await fetch(`${API_BASE}/api/reception/verify-2fa`, {\\n                    method: 'POST',\\n                    headers: { 'Content-Type': 'application/json' },\\n                    body: J"
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 13,
+          "excerpt": "erminístico (PASS/FAIL) con evidencia.\\n\\nALCANCE:\\n- Frontend routes/namespaces\\n- Backend API namespaces\\n- Auth layering (HST vs RAG)\\n- Roles/2FA gating\\n- Logging/auditoría boundaries\\n- Storage boundaries (tablas/db)\\n- Manifest integration\\n- Redirecciones legacy settings.html\\n\\nNO N"
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 89,
+          "excerpt": "[\\n    r\"\\bexpedient(e|es)\\b\",\\n    r\"\\bradicaci(o|ó)n\\b\",\\n    r\"\\bchechylegis\\b\",\\n    r\"\\bprecedent(e|es)\\b\",\\n    r\"\\banaliz(ar|is)\\b\",\\n]\\n\\n# 2FA gating esperado (heurístico, se valida por presencia de checks)\\nTWO_FA_KEYWORDS = [\\n    \"2fa\", \"two_factor\", \"otp\", \"totp\", \"six digit\","
+        }
+      ]
+    },
+    {
+      "id": "C7",
+      "title": "Auth: separación sesión hotel vs grant por habitación (HST/RAG)",
+      "status": "PASS",
+      "rationale": "Se detectaron señales de grants/enter_room/reception. Validar que la suite solo consuma grants y no autentique.",
+      "evidence": [
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 349,
+          "excerpt": "\"enter_room\", r\"reception\\/enter\"], max_hits_per_file=3)\\n    if token_ev:\\n        add_check(checks, \"C7\", \"Auth: separación sesión hotel vs grant por habitación (HST/RAG)\", \"PASS\",\\n                  \"Se detectaron señales de grants/enter_room/reception. Validar que la suite solo "
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 352,
+          "excerpt": " la suite solo consuma grants y no autentique.\", token_ev[:10])\\n    else:\\n        add_check(checks, \"C7\", \"Auth: separación sesión hotel vs grant por habitación (HST/RAG)\", \"NEEDS_REVIEW\",\\n                  \"No se detectó evidencia textual de token layering. Puede estar implement"
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 12,
+          "excerpt": "utable + reporte determinístico (PASS/FAIL) con evidencia.\\n\\nALCANCE:\\n- Frontend routes/namespaces\\n- Backend API namespaces\\n- Auth layering (HST vs RAG)\\n- Roles/2FA gating\\n- Logging/auditoría boundaries\\n- Storage boundaries (tablas/db)\\n- Manifest integration\\n- Redirecciones legacy"
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 346,
+          "excerpt": "S_REVIEW\",\\n                  \"No se detectó superficie sys. Puede estar en otro path o no implementado aún.\", [])\\n\\n    # C7: Token layering HST vs RAG (heurístico por keywords)\\n    token_ev = scan_repo_for([r\"\\bgrant\\b\", r\"\\broom\\b.*\\btoken\\b\", r\"\\bhst\\b\", r\"\\brag\\b\", r\"enter_roo"
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 349,
+          "excerpt": "ion\\/enter\"], max_hits_per_file=3)\\n    if token_ev:\\n        add_check(checks, \"C7\", \"Auth: separación sesión hotel vs grant por habitación (HST/RAG)\", \"PASS\",\\n                  \"Se detectaron señales de grants/enter_room/reception. Validar que la suite solo consuma grants y no au"
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 12,
+          "excerpt": "+ reporte determinístico (PASS/FAIL) con evidencia.\\n\\nALCANCE:\\n- Frontend routes/namespaces\\n- Backend API namespaces\\n- Auth layering (HST vs RAG)\\n- Roles/2FA gating\\n- Logging/auditoría boundaries\\n- Storage boundaries (tablas/db)\\n- Manifest integration\\n- Redirecciones legacy settin"
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 346,
+          "excerpt": "W\",\\n                  \"No se detectó superficie sys. Puede estar en otro path o no implementado aún.\", [])\\n\\n    # C7: Token layering HST vs RAG (heurístico por keywords)\\n    token_ev = scan_repo_for([r\"\\bgrant\\b\", r\"\\broom\\b.*\\btoken\\b\", r\"\\bhst\\b\", r\"\\brag\\b\", r\"enter_room\", r\"r"
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 349,
+          "excerpt": "/enter\"], max_hits_per_file=3)\\n    if token_ev:\\n        add_check(checks, \"C7\", \"Auth: separación sesión hotel vs grant por habitación (HST/RAG)\", \"PASS\",\\n                  \"Se detectaron señales de grants/enter_room/reception. Validar que la suite solo consuma grants y no autent"
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 347,
+          "excerpt": "layering HST vs RAG (heurístico por keywords)\\n    token_ev = scan_repo_for([r\"\\bgrant\\b\", r\"\\broom\\b.*\\btoken\\b\", r\"\\bhst\\b\", r\"\\brag\\b\", r\"enter_room\", r\"reception\\/enter\"], max_hits_per_file=3)\\n    if token_ev:\\n        add_check(checks, \"C7\", \"Auth: separación sesión hotel vs g"
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 350,
+          "excerpt": "checks, \"C7\", \"Auth: separación sesión hotel vs grant por habitación (HST/RAG)\", \"PASS\",\\n                  \"Se detectaron señales de grants/enter_room/reception. Validar que la suite solo consuma grants y no autentique.\", token_ev[:10])\\n    else:\\n        add_check(checks, \"C7\", \""
+        }
+      ]
+    },
+    {
+      "id": "C8",
+      "title": "Logging: auditoría global (Hotel) y forense (Suite) separadas",
+      "status": "NEEDS_REVIEW",
+      "rationale": "Se detectan menciones a auditoría/logs. Confirmar separación: core escribe log global; suite escribe forense y/o emite eventos.",
+      "evidence": [
+        {
+          "path": "antigravity_prompt_chechylegis_pilot.py",
+          "line": 199,
+          "excerpt": "  │\",\\n            \"│  - Room Key Validation                 │\",\\n            \"│  - Access Control Middleware           │\",\\n            \"│  - Audit Logging                       │\",\\n            \"└────────────┬────────────────────────────┘\",\\n            \"             │\",\\n           "
+        },
+        {
+          "path": "antigravity_prompt_chechylegis_pilot.py",
+          "line": 378,
+          "excerpt": "yLegis)\",\\n            \"- If denied: show error modal with reason\",\\n        ])\\n    ))\\n\\n    sections.append(PromptSection(\\n        \"PHASE 5 — AUDIT LOGGING (ALL ACCESS ATTEMPTS)\",\\n        \"\\n\".join([\\n            \"Every access attempt MUST log to hotel_entry_logs:\",\\n            \"\",\\n"
+        },
+        {
+          "path": "antigravity_prompt_chechylegis_pilot.py",
+          "line": 335,
+          "excerpt": "   \"GET /api/frontdesk/events (admin only)\",\\n            \"  -> query entry_logs with filters\",\\n            \"\",\\n            \"ALL routes must log entry attempts with reason.\",\\n        ])\\n    ))\\n\\n    sections.append(PromptSection(\\n        \"PHASE 4 — MINIMAL LOBBY UI (VANILLA JS)\",\\n "
+        },
+        {
+          "path": "antigravity_prompt_chechylegis_pilot.py",
+          "line": 380,
+          "excerpt": "s.append(PromptSection(\\n        \"PHASE 5 — AUDIT LOGGING (ALL ACCESS ATTEMPTS)\",\\n        \"\\n\".join([\\n            \"Every access attempt MUST log to hotel_entry_logs:\",\\n            \"\",\\n            \"Fields:\",\\n            \"- guest_id: user.id or NULL if not authenticated\",\\n          "
+        },
+        {
+          "path": "antigravity_prompt_hotel.py",
+          "line": 216,
+          "excerpt": "sts must check-in (auth), receive keys (licenses), and only then can enter rooms or pick up kits.\",\\n            \"Everything must be logged (audit trail).\",\\n        ])\\n    ))\\n\\n    sections.append(PromptSection(\\n        \"NON-NEGOTIABLE RULES\",\\n        \"\\n\".join([\\n            \"1) Mi"
+        },
+        {
+          "path": "antigravity_prompt_hotel.py",
+          "line": 246,
+          "excerpt": "ter/pickup, and frontdesk admin\",\\n            \"   - Signed download support (if storage supports it)\",\\n            \"   - Telemetry events + audit log\",\\n            \"C) Frontend routes and components:\",\\n            \"   - / (Lobby), /hotel (map), /hotel/:slug (door), /reception (ke"
+        },
+        {
+          "path": "CHANGELOG.md",
+          "line": 7,
+          "excerpt": "gration:** Full integration with the Gahenax Hotel Lobby gateway.\\n- **Security:** Hardened security headers and JWT session management.\\n- **Audit:** Implementation of strict audit middleware for all room entry attempts.\\n- **Architecture:** Unified static asset serving and optimiz"
+        },
+        {
+          "path": "CHANGELOG.md",
+          "line": 7,
+          "excerpt": "he Gahenax Hotel Lobby gateway.\\n- **Security:** Hardened security headers and JWT session management.\\n- **Audit:** Implementation of strict audit middleware for all room entry attempts.\\n- **Architecture:** Unified static asset serving and optimized FastAPI routing.\\n- **Packaging:"
+        },
+        {
+          "path": "CONTRACT.md",
+          "line": 40,
+          "excerpt": "API)\\n- `/static`: Frontend assets\\n- `/hotel_lobby`: Unified Lobby UI (served at /)\\n- `gahenax_hub.html`: Entry point (served at /lobby)\\n\\n## Audit Format\\nAll critical actions (entry attempts, key issuance) must be logged in `hotel_entry_logs` with a Boolean `allow` flag and a dete"
+        },
+        {
+          "path": "CONTRACT.md",
+          "line": 41,
+          "excerpt": "ved at /)\\n- `gahenax_hub.html`: Entry point (served at /lobby)\\n\\n## Audit Format\\nAll critical actions (entry attempts, key issuance) must be logged in `hotel_entry_logs` with a Boolean `allow` flag and a deterministic `reason`.\\n"
+        }
+      ]
+    },
+    {
+      "id": "C9",
+      "title": "Legacy: settings.html redirige a /sys/settings desde CORE",
+      "status": "PASS",
+      "rationale": "Se detectaron referencias a settings.html y /sys/settings. Confirmar que la redirección ocurre en core router.",
+      "evidence": [
+        {
+          "path": "antigravity_fix_settings_404.py",
+          "line": 86,
+          "excerpt": "ead(url: str, timeout_s: float = 6.0) -> Tuple[bool, int, Dict[str, str]]:\\n    try:\\n        r = requests.head(url, timeout=timeout_s, allow_redirects=False)\\n        headers = {k.lower(): v for k, v in r.headers.items()}\\n        return True, r.status_code, headers\\n    except Excep"
+        },
+        {
+          "path": "antigravity_prompt_chechylegis_pilot.py",
+          "line": 372,
+          "excerpt": "ble)\",\\n            \"\",\\n            \"On 'Enter' click:\",\\n            \"- POST /api/hotel/rooms/chechylegis/enter\",\\n            \"- If allowed: redirect to response.url (ChechyLegis)\",\\n            \"- If denied: show error modal with reason\",\\n        ])\\n    ))\\n\\n    sections.append(Pro"
+        },
+        {
+          "path": "fix_spa_routing.py",
+          "line": 86,
+          "excerpt": "ead(url: str, timeout_s: float = 6.0) -> Tuple[bool, int, Dict[str, str]]:\\n    try:\\n        r = requests.head(url, timeout=timeout_s, allow_redirects=False)\\n        headers = {k.lower(): v for k, v in r.headers.items()}\\n        return True, r.status_code, headers\\n    except Excep"
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 17,
+          "excerpt": "ST vs RAG)\\n- Roles/2FA gating\\n- Logging/auditoría boundaries\\n- Storage boundaries (tablas/db)\\n- Manifest integration\\n- Redirecciones legacy settings.html\\n\\nNO NEGOCIABLE:\\n- No cambios automáticos. Solo análisis y reporte con evidencia.\\n- Si hay ambigüedad, marcar \"NEEDS_REVIEW\" co"
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 364,
+          "excerpt": "S_REVIEW\",\\n                  \"No se detectó auditoría por keywords. Verificar manualmente en DB/models.\", [])\\n\\n    # C9: Redirección legacy settings.html a /sys/settings (heurístico)\\n    redirect_ev = scan_repo_for([r\"settings\\.html\", r\"\\/sys\\/settings\", r\"redirect\"], max_hits_pe"
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 367,
+          "excerpt": "for([r\"settings\\.html\", r\"\\/sys\\/settings\", r\"redirect\"], max_hits_per_file=3)\\n    if redirect_ev:\\n        add_check(checks, \"C9\", \"Legacy: settings.html redirige a /sys/settings desde CORE\", \"PASS\",\\n                  \"Se detectaron referencias a settings.html y /sys/settings. Co"
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 364,
+          "excerpt": "             \"No se detectó auditoría por keywords. Verificar manualmente en DB/models.\", [])\\n\\n    # C9: Redirección legacy settings.html a /sys/settings (heurístico)\\n    redirect_ev = scan_repo_for([r\"settings\\.html\", r\"\\/sys\\/settings\", r\"redirect\"], max_hits_per_file=3)\\n    if"
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 367,
+          "excerpt": "\"\\/sys\\/settings\", r\"redirect\"], max_hits_per_file=3)\\n    if redirect_ev:\\n        add_check(checks, \"C9\", \"Legacy: settings.html redirige a /sys/settings desde CORE\", \"PASS\",\\n                  \"Se detectaron referencias a settings.html y /sys/settings. Confirmar que la redirecció"
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 368,
+          "excerpt": ", \"C9\", \"Legacy: settings.html redirige a /sys/settings desde CORE\", \"PASS\",\\n                  \"Se detectaron referencias a settings.html y /sys/settings. Confirmar que la redirección ocurre en core router.\", redirect_ev[:10])\\n    else:\\n        add_check(checks, \"C9\", \"Legacy: se"
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 365,
+          "excerpt": "itoría por keywords. Verificar manualmente en DB/models.\", [])\\n\\n    # C9: Redirección legacy settings.html a /sys/settings (heurístico)\\n    redirect_ev = scan_repo_for([r\"settings\\.html\", r\"\\/sys\\/settings\", r\"redirect\"], max_hits_per_file=3)\\n    if redirect_ev:\\n        add_check"
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "title": "QA: existe verificador de boundaries/contratos",
+      "status": "PASS",
+      "rationale": "Se detectaron señales de un verificador de contratos/boundaries.",
+      "evidence": [
+        {
+          "path": "build_portable.py",
+          "line": 74,
+          "excerpt": ") Puerto ocupado\\n   - Cambia el puerto en ./config/settings.json o cierra el proceso que usa ese puerto.\\n\"\"\"\\n\\n\\ndef parse_args() -> argparse.Namespace:\\n    p = argparse.ArgumentParser(description=\"Build Chechy portable ZIP artifact.\")\\n    p.add_argument(\"--src\", required=True, hel"
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 374,
+          "excerpt": "de redirección legacy. Si existe legacy settings.html, se debe redirigir desde core.\", [])\\n\\n    # C10: QA contract enforcer (si existe)\\n    qa_ev = scan_repo_for([r\"qa_.*contract\", r\"contract_enforcer\", r\"boundary\", r\"namespace\"], max_hits_per_file=2)\\n    if qa_ev:\\n        add_ch"
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 380,
+          "excerpt": "10\", \"QA: existe verificador de boundaries/contratos\", \"NEEDS_REVIEW\",\\n                  \"No se detectó un enforcer explícito. Recomendado: qa_contract_enforcer.py para bloquear violaciones.\", [])\\n\\n    # Summary\\n    summary = {\"PASS\": 0, \"FAIL\": 0, \"NEEDS_REVIEW\": 0, \"NOT_FOUND\":"
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 374,
+          "excerpt": "tings.html, se debe redirigir desde core.\", [])\\n\\n    # C10: QA contract enforcer (si existe)\\n    qa_ev = scan_repo_for([r\"qa_.*contract\", r\"contract_enforcer\", r\"boundary\", r\"namespace\"], max_hits_per_file=2)\\n    if qa_ev:\\n        add_check(checks, \"C10\", \"QA: existe verificador "
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 380,
+          "excerpt": ", \"QA: existe verificador de boundaries/contratos\", \"NEEDS_REVIEW\",\\n                  \"No se detectó un enforcer explícito. Recomendado: qa_contract_enforcer.py para bloquear violaciones.\", [])\\n\\n    # Summary\\n    summary = {\"PASS\": 0, \"FAIL\": 0, \"NEEDS_REVIEW\": 0, \"NOT_FOUND\": 0}"
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 374,
+          "excerpt": "dirigir desde core.\", [])\\n\\n    # C10: QA contract enforcer (si existe)\\n    qa_ev = scan_repo_for([r\"qa_.*contract\", r\"contract_enforcer\", r\"boundary\", r\"namespace\"], max_hits_per_file=2)\\n    if qa_ev:\\n        add_check(checks, \"C10\", \"QA: existe verificador de boundaries/contrato"
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 10,
+          "excerpt": "ación Core vs Suites vs Jules.\\nSalida: checklist ejecutable + reporte determinístico (PASS/FAIL) con evidencia.\\n\\nALCANCE:\\n- Frontend routes/namespaces\\n- Backend API namespaces\\n- Auth layering (HST vs RAG)\\n- Roles/2FA gating\\n- Logging/auditoría boundaries\\n- Storage boundaries (tab"
+        },
+        {
+          "path": "qa_contract_compliance.py",
+          "line": 11,
+          "excerpt": "ules.\\nSalida: checklist ejecutable + reporte determinístico (PASS/FAIL) con evidencia.\\n\\nALCANCE:\\n- Frontend routes/namespaces\\n- Backend API namespaces\\n- Auth layering (HST vs RAG)\\n- Roles/2FA gating\\n- Logging/auditoría boundaries\\n- Storage boundaries (tablas/db)\\n- Manifest integr"
+        }
+      ]
+    }
+  ],
+  "repo_fingerprint": {
+    "sha256_sample": "3d96daa784064c1441fbe1f94bad859f91821872d405164bbdb8a94e790656aa",
+    "sample_files": "200",
+    "sample_bytes": "14493558"
+  }
+}

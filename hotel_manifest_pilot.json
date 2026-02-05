@@ -97,6 +97,10 @@
             },
             "status": "active",
             "existing_url": "http://localhost:8000/static/index.html",
+            "ui_entry": "/chechylegis",
+            "api_base": "/api",
+            "min_plan": "pro",
+            "required_role": "customer",
             "version": "v1.1.0"
         }
     ],

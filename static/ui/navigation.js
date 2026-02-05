@@ -35,10 +35,10 @@ const NAVIGATION_LINKS = {
         },
         {
             id: 'nav-ecosystem',
-            label: 'LOBBY DEL HOTEL',
+            label: 'ECOSISTEMA GAHENAX',
             icon: 'fa-hotel',
             href: '/gahenax_hub.html',
-            external: false,
+            external: true,
             section: 'footer',
             iconRight: 'fa-door-open'
         }
@@ -47,10 +47,10 @@ const NAVIGATION_LINKS = {
     header: [
         {
             id: 'btn-ecosystem',
-            label: 'IR AL LOBBY',
-            icon: 'fa-hotel',
+            label: 'ECOSISTEMA',
+            icon: 'fa-cube',
             href: '/gahenax_hub.html',
-            external: false,
+            external: true,
             style: 'primary'
         }
     ]
